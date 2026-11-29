@@ -74,7 +74,7 @@
 </head>
 <body>
     <div class="background">
-        <h1 id="loi-nhan">Yêu Minh Anh</h1>
+        <h1 id="loi-nhan">Iuuu chị An</h1>
     </div>
 
     <script>
@@ -82,7 +82,8 @@
         const ten = params.get('ten');
 
         if (ten) {
-            document.getElementById('loi-nhan').textContent = `Tôi yêu ${ten}`;
+            const tenDep = ten.replace(/-/g, ' ');
+            document.getElementById('loi-nhan').textContent = `Tôi yêu ${tenDep}`;
         }
     </script>
 </body>
