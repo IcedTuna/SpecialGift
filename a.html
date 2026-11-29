@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lời thật lòng</title>
+    <!-- Nhúng font Serif nghệ thuật hỗ trợ tiếng Việt từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700;1,900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .background {
+            width: 100vw;
+            height: 100vh;
+            background-image: url('a.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: 900;
+            font-size: 5rem;
+            text-align: center;
+            letter-spacing: 2px;
+            padding: 20px;
+
+            /* Đổ màu chuyển sắc hồng đậm -> đỏ rượu vang để nổi bật trên nền sáng */
+            background: linear-gradient(45deg, #b8004c, #ff1e6e, #9b002c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            /* Viền sáng nhẹ + đổ bóng hồng/đỏ giúp tách hẳn chữ khỏi nền sáng */
+            filter: drop-shadow(0 2px 0px rgba(255, 255, 255, 0.95))
+                    drop-shadow(0 6px 15px rgba(184, 0, 76, 0.5))
+                    drop-shadow(0 0 25px rgba(255, 30, 110, 0.4));
+
+            /* Hiệu ứng nhịp tim đập sến súa */
+            animation: heartbeat 1.6s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            15% {
+                transform: scale(1.08);
+            }
+            30% {
+                transform: scale(1);
+            }
+            45% {
+                transform: scale(1.05);
+            }
+            60% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background">
+        <h1 id="loi-nhan">Yêu Minh Anh</h1>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const ten = params.get('ten');
+
+        if (ten) {
+            document.getElementById('loi-nhan').textContent = `Tôi yêu ${ten}`;
+        }
+    </script>
+</body>
+</html>
